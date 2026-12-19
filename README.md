@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/banner.png" alt="PlotWeaver API documentation" width="100%"></p>
-
 # PlotWeaver API documentation
+
+<p align="center"><img src="assets/banner.png" alt="PlotWeaver API documentation" width="100%"></p>
 
 PlotWeaver is speech AI for African languages. One API gives you:
 
