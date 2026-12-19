@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/PlotweaverAI/Plotweaver-api-docs/main/assets/banner.png" alt="PlotWeaver API documentation" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="PlotWeaver API documentation" width="100%"></p>
 
 # PlotWeaver API documentation
 
