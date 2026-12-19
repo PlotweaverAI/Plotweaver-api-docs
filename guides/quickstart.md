@@ -24,40 +24,31 @@ curl -X POST https://api.plotweaver.app/v1/speech \
   --output welcome.wav
 ```
 
-**Python**
+**Python** with the [official library](../sdks/python.md) (`pip install plotweaver`)
 
 ```python
-import os
-import requests
+from plotweaver import PlotWeaver
 
-r = requests.post(
-    "https://api.plotweaver.app/v1/speech",
-    headers={"X-API-Key": os.environ["PLOTWEAVER_API_KEY"]},
-    json={"text": "Ẹ kú àárọ̀, ẹ káàbọ̀ sí PlotWeaver.", "language": "yo"},
-    timeout=120,
-)
-r.raise_for_status()
-with open("welcome.wav", "wb") as f:
-    f.write(r.content)
-print("Voice:", r.headers["X-Voice"], "Model:", r.headers["X-Model"])
+client = PlotWeaver()  # reads PLOTWEAVER_API_KEY
+
+speech = client.speech.create(text="Ẹ kú àárọ̀, ẹ káàbọ̀ sí PlotWeaver.", language="yo")
+speech.save("welcome.wav")
+print("Voice:", speech.voice, "Model:", speech.model)
 ```
 
-**Node.js**
+**JavaScript and TypeScript** with the [official library](../sdks/javascript.md) (`npm install plotweaver`)
 
 ```javascript
-import { writeFile } from "node:fs/promises";
+import { PlotWeaver } from "plotweaver";
 
-const res = await fetch("https://api.plotweaver.app/v1/speech", {
-  method: "POST",
-  headers: {
-    "X-API-Key": process.env.PLOTWEAVER_API_KEY,
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({ text: "Ẹ kú àárọ̀, ẹ káàbọ̀ sí PlotWeaver.", language: "yo" }),
-});
-if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`);
-await writeFile("welcome.wav", Buffer.from(await res.arrayBuffer()));
+const client = new PlotWeaver(); // reads PLOTWEAVER_API_KEY
+
+const speech = await client.speech.create({ text: "Ẹ kú àárọ̀, ẹ káàbọ̀ sí PlotWeaver.", language: "yo" });
+await speech.save("welcome.wav");
+console.log("Voice:", speech.voice, "Model:", speech.model);
 ```
+
+Any other language works with plain HTTP and the `X-API-Key` header, as in the cURL example.
 
 Play `welcome.wav`. You just heard Adérónkẹ́, the default Yoruba voice on STORM v1.5.
 
